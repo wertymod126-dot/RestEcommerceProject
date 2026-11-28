@@ -1,5 +1,6 @@
 package com.advert.restecommerce.product;
 
+import com.advert.restecommerce.category.Category;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
@@ -8,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -21,7 +23,7 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false,length = 400)
+    @Column(nullable = false, length = 400)
     @Size(min = 1, max = 400)
     private String name;
 
@@ -31,7 +33,7 @@ public class Product {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
-    @Column(nullable = false,length = 400)
+    @Column(nullable = false, length = 400)
     @Size(min = 1, max = 400)
     private String imageUrl;
 
@@ -53,6 +55,15 @@ public class Product {
     @Version
     private Long version;
 
-    public void publish()   { this.active = true; }
-    public void unpublish()  { this.active = false; }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    public void publish() {
+        this.active = true;
+    }
+
+    public void unpublish() {
+        this.active = false;
+    }
 }
