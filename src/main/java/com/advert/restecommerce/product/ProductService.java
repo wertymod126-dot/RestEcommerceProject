@@ -1,5 +1,7 @@
 package com.advert.restecommerce.product;
 
+import com.advert.restecommerce.category.Category;
+import com.advert.restecommerce.category.CategoryRepository;
 import com.advert.restecommerce.common.exception.ResourceNotFoundException;
 import com.advert.restecommerce.product.dto.ProductRequest;
 import com.advert.restecommerce.product.dto.ProductResponse;
@@ -14,6 +16,7 @@ import java.util.List;
 public class ProductService {
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
+    private final CategoryRepository categoryRepository;
 
     @Transactional(readOnly = true)
     public ProductResponse getActiveById(Long id) {
@@ -25,6 +28,7 @@ public class ProductService {
     @Transactional
     public ProductResponse create(ProductRequest productRequest) {
         Product product = productMapper.toProductEntity(productRequest);
+        product.setCategory(findCategoryOrThrow(productRequest.categoryId()));
         return productMapper.toProductResponse(productRepository.save(product));
     }
 
@@ -44,7 +48,11 @@ public class ProductService {
     @Transactional
     public ProductResponse update(Long id, ProductRequest productRequest) {
         Product product = findProductOrThrow(id);
+        Category category = findCategoryOrThrow(productRequest.categoryId());
         productMapper.updateEntity(productRequest, product);
+        if (category != null) {
+            product.setCategory(category);
+        }
         return productMapper.toProductResponse(productRepository.save(product));
     }
 
@@ -62,10 +70,26 @@ public class ProductService {
         return productMapper.toProductResponse(productRepository.save(product));
     }
 
+    @Transactional
+    public ProductResponse removeCategory(Long id) {
+        Product product = findProductOrThrow(id);
+        product.setCategory(null);
+        return productMapper.toProductResponse(productRepository.save(product));
+    }
+
     // helper methods
     private Product findProductOrThrow(Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product with id " + id + " not found"));
+    }
+
+    private Category findCategoryOrThrow(Long id) {
+        if (id == null) {
+            return null;
+        }
+
+        return categoryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Category with id " + id + " not found"));
     }
 
 

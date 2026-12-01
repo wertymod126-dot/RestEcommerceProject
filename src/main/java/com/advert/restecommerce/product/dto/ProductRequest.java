@@ -15,7 +15,9 @@ public record ProductRequest(
         int stockQuantity,
         @Positive
         @NotNull
-        BigDecimal price
+        BigDecimal price,
+        @Positive
+        Long categoryId
         )
     {
 }

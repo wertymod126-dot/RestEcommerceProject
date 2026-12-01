@@ -36,7 +36,6 @@ public class ProductController {
         return productService.getActiveProducts(search);
     }
 
-    @GetMapping("/")
     @PutMapping("/{id}")
     public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest productRequest) {
         return productService.update(id, productRequest);
@@ -50,6 +49,11 @@ public class ProductController {
     @PatchMapping("/{id}/unpublish")
     public ProductResponse unpublish(@PathVariable Long id) {
         return productService.unpublish(id);
+    }
+
+    @DeleteMapping("/{id}/category")
+    public ProductResponse deleteCategory(@PathVariable Long id) {
+        return productService.removeCategory(id);
     }
 
 }

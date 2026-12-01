@@ -14,7 +14,9 @@ public class ProductMapper {
                 product.getPrice(),
                 product.getImageUrl(),
                 product.getStockQuantity(),
-                product.isActive()
+                product.isActive(),
+                product.getCategory() == null ? null : product.getCategory().getId(),
+                product.getCategory() == null ? null : product.getCategory().getName()
         );
     }
 
