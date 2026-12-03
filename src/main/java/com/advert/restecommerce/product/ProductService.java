@@ -28,7 +28,7 @@ public class ProductService {
     @Transactional
     public ProductResponse create(ProductRequest productRequest) {
         Product product = productMapper.toProduct(productRequest);
-        product.setCategory(findCategoryOrThrow(productRequest.categoryId()));
+        product.setCategory(resolveCategory(productRequest.categoryId()));
         return productMapper.toProductResponse(productRepository.save(product));
     }
 
@@ -48,7 +48,7 @@ public class ProductService {
     @Transactional
     public ProductResponse update(Long id, ProductRequest productRequest) {
         Product product = findProductOrThrow(id);
-        Category category = findCategoryOrThrow(productRequest.categoryId());
+        Category category = resolveCategory(productRequest.categoryId());
         productMapper.updateEntity(productRequest, product);
         if (category != null) {
             product.setCategory(category);
