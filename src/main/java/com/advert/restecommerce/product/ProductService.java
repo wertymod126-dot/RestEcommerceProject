@@ -27,7 +27,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponse create(ProductRequest productRequest) {
-        Product product = productMapper.toProductEntity(productRequest);
+        Product product = productMapper.toProduct(productRequest);
         product.setCategory(findCategoryOrThrow(productRequest.categoryId()));
         return productMapper.toProductResponse(productRepository.save(product));
     }

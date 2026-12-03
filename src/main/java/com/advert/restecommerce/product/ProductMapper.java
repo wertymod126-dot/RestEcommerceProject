@@ -20,7 +20,7 @@ public class ProductMapper {
         );
     }
 
-    public Product toProductEntity(ProductRequest request) {
+    public Product toProduct(ProductRequest request) {
         Product product = new Product();
 
         product.setName(request.name());
