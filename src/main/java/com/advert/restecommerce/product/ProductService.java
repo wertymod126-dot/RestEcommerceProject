@@ -83,7 +83,7 @@ public class ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product with id " + id + " not found"));
     }
 
-    private Category findCategoryOrThrow(Long id) {
+    private Category resolveCategory(Long id) {
         if (id == null) {
             return null;
         }

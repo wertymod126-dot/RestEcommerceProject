@@ -52,15 +52,14 @@ public class CategoryService {
     }
 
     @Transactional
-    public CategoryResponse deleteById(Long id) {
+    public void delete(Long id) {
         Category category = findCategoryOrThrow(id);
         categoryRepository.delete(category);
-        return categoryMapper.toCategoryResponse(category);
     }
 
     // Helper methods
-    @Transactional(readOnly = true)
-    public Category findCategoryOrThrow(Long id) {
+
+    private Category findCategoryOrThrow(Long id) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category with id " + id + " not found"));
         return category;
